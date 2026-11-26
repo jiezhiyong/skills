@@ -14,7 +14,7 @@ command -v adb && adb version
 
 ### 2. 按操作系统安装
 
-征得用户同意后，Agent 可直接执行对应包管理器命令协助安装：
+请由用户在本地终端自行安装 `platform-tools`（Agent 不自动执行提权安装命令）：
 
 - **macOS**：
   ```bash
@@ -25,14 +25,11 @@ command -v adb && adb version
 - **Windows**：
   ```powershell
   winget install Google.PlatformTools
-  # 或使用 Chocolatey: choco install adb
   ```
-  > 手动安装需将解压后的 `platform-tools` 目录加入系统环境变量 `Path` 并重开终端。
+  > 手动安装需从上述官方页面下载解压，将 `platform-tools` 目录加入系统环境变量 `Path` 并重开终端。
 
-- **Linux (Ubuntu / Debian)**：
-  ```bash
-  sudo apt update && sudo apt install -y android-tools-adb
-  ```
+- **Linux**：
+  从 [Android Platform-Tools 官方页面](https://developer.android.com/tools/releases/platform-tools) 下载压缩包解压，并将目录加入 `~/.bashrc` 或 `~/.zshrc` 的 `PATH` 中（或使用对应发行版的包管理器安装 `android-tools-adb`）。
 
 ### 3. 开启手机端 USB 调试并验证
 
@@ -49,10 +46,10 @@ command -v adb && adb version
 
 ## 二、配置 `android-webview` MCP
 
-`android-webview` MCP 复用 `chrome-devtools-mcp@latest`，通过 `--browserUrl http://127.0.0.1:9222` 连接 `adb forward` 映射出来的本地 CDP 端口。
+`android-webview` MCP 复用官方 `chrome-devtools-mcp`，通过 `--browserUrl http://127.0.0.1:9222` 连接 `adb forward` 映射出来的本地 CDP 端口。建议由用户自行在本地安装或固定版本号后配置到 AI 客户端中。
 
 ### 前置条件
-- 本地已安装 Node.js（建议 ≥ 20，确保 `npx` 可用）。
+- 本地已安装 Node.js（建议 ≥ 20）。
 
 ### 标准 MCP 配置
 
@@ -62,8 +59,7 @@ command -v adb && adb version
     "android-webview": {
       "command": "npx",
       "args": [
-        "-y",
-        "chrome-devtools-mcp@latest",
+        "chrome-devtools-mcp",
         "--browserUrl",
         "http://127.0.0.1:9222"
       ]
@@ -74,13 +70,13 @@ command -v adb && adb version
 
 ### 常见客户端配置入口
 
-- **Antigravity**：编辑 `~/.gemini/config/mcp_config.json`（或在界面 设置 → MCP Servers 中添加并启用）。
-- **Claude Code**：执行命令一键添加：
+- **Antigravity**：手动编辑 `~/.gemini/config/mcp_config.json`（或在界面 设置 → MCP Servers 中添加并启用）。
+- **Claude Code**：由用户在终端执行：
   ```bash
-  claude mcp add android-webview -- npx -y chrome-devtools-mcp@latest --browserUrl http://127.0.0.1:9222
+  claude mcp add android-webview -- npx chrome-devtools-mcp --browserUrl http://127.0.0.1:9222
   ```
-- **Cursor**：编辑 `~/.cursor/mcp.json`（或在 Settings → MCP 中添加）。
+- **Cursor**：手动编辑 `~/.cursor/mcp.json`（或在 Settings → MCP 中添加）。
 
 ### 生效方式
 
-保存配置后，在客户端刷新 MCP 服务或重开会话，确认工具列表中出现 `android-webview`（`list_pages`、`take_snapshot` 等）即可开始测试。若用户同意，Agent 可在确认配置文件路径后直接协助写入。
+请由用户自行保存配置并在客户端刷新 MCP 服务或重开会话（Agent 不主动修改客户端 MCP 配置文件），确认工具列表中出现 `android-webview`（`list_pages`、`take_snapshot` 等）即可开始测试。

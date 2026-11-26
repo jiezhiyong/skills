@@ -46,8 +46,7 @@ adb_cmd() {
 WAKEFULNESS=$(adb_cmd shell dumpsys power 2>/dev/null | grep -m 1 -o "mWakefulness=[A-Za-z]*" | tr -d '\r' || true)
 echo "[INFO] 设备状态: ${WAKEFULNESS:-unknown}"
 if [ "$WAKEFULNESS" = "mWakefulness=Asleep" ] || [ "$WAKEFULNESS" = "mWakefulness=Dozing" ]; then
-  echo "[WARN] 手机当前处于息屏状态，WebView 渲染线程可能被冻结导致 MCP 超时。"
-  echo "       请先点亮并解锁手机（可选：adb shell svc power stayon usb 保持充电常亮）。"
+  echo "[WARN] 手机当前处于息屏状态，WebView 渲染线程可能被冻结导致 MCP 超时，请先手动点亮并解锁手机。"
 else
   # 亮屏但停留在锁屏界面时 WebView 同样会暂停（不同 Android 版本字段不同，尽力检测）
   KEYGUARD=$(adb_cmd shell "dumpsys window; dumpsys activity activities" 2>/dev/null \
@@ -152,31 +151,43 @@ echo "$VERSION_JSON"
 
 # 7. 标记前台可见页（App 常预加载多个隐藏 WebView、叠加多个容器，MCP 的 [selected] 与 visibilityState 均不可靠）
 #    前台页 = attached && visible && !empty；attached 但 !visible 为被上层容器遮挡的页面
-if command -v python3 >/dev/null 2>&1; then
-  curl -s --max-time 3 "http://127.0.0.1:${LOCAL_PORT}/json" | python3 -c '
-import json, sys
-try:
-    pages = [p for p in json.load(sys.stdin) if p.get("type") == "page"]
-except Exception:
-    sys.exit(0)
-fg, bg = [], []
-for p in pages:
-    try:
-        d = json.loads(p.get("description") or "{}")
-    except Exception:
-        d = {}
-    if not d.get("attached") or d.get("empty"):
-        continue
-    (fg if d.get("visible") else bg).append((p, d))
-print("[INFO] WebView 页面总数: %d" % len(pages))
-print("[INFO] 前台可见页（attached && visible）:")
-for p, d in fg:
-    print("  * %s  %s" % (p.get("title", "").strip() or "<无标题>", p.get("url", "")))
-    print("    WebView 屏幕区域: x=%s y=%s w=%s h=%s（y 即原生 tap 坐标的顶部偏移）"
-          % (d.get("screenX"), d.get("screenY"), d.get("width"), d.get("height")))
-if not fg:
-    print("  (无) 请确认手机已亮屏解锁并停留在目标 H5 页面")
-for p, d in bg:
-    print("[INFO] 被遮挡的下层容器页: %s  %s" % (p.get("title", "").strip() or "<无标题>", p.get("url", "")[:100]))
-' || true
+PAGES_JSON=$(curl -s --max-time 3 "http://127.0.0.1:${LOCAL_PORT}/json" || true)
+if [ -n "$PAGES_JSON" ]; then
+  printf '%s\n' "$PAGES_JSON" | awk '
+    function flush_obj() {
+      if (otype == "page") {
+        total++
+        if (desc ~ /\\"attached\\":true/ && desc !~ /\\"empty\\":true/) {
+          t = (title != "" ? title : "<无标题>")
+          if (desc ~ /\\"visible\\":true/) {
+            fg_count++
+            sy = "0"; sw = "?"; sh = "?"
+            if (match(desc, /\\"screenY\\":[0-9]+/)) { sy = substr(desc, RSTART + 12, RLENGTH - 12) }
+            if (match(desc, /\\"width\\":[0-9]+/))   { sw = substr(desc, RSTART + 10, RLENGTH - 10) }
+            if (match(desc, /\\"height\\":[0-9]+/))  { sh = substr(desc, RSTART + 11, RLENGTH - 11) }
+            fg[fg_count] = "  * " t "  " url "\n    WebView 屏幕区域: y=" sy " w=" sw " h=" sh "（y 即原生 tap 坐标的顶部偏移）"
+          } else {
+            bg_count++
+            bg[bg_count] = "[INFO] 被遮挡的下层容器页: " t "  " substr(url, 1, 100)
+          }
+        }
+      }
+      otype = ""; title = ""; url = ""; desc = ""
+    }
+    /"type"[[:space:]]*:/        { s = $0; sub(/.*"type"[[:space:]]*:[[:space:]]*"/, "", s); sub(/".*/, "", s); otype = s }
+    /"title"[[:space:]]*:/       { s = $0; sub(/.*"title"[[:space:]]*:[[:space:]]*"/, "", s); sub(/",?[[:space:]]*$/, "", s); title = s }
+    /"url"[[:space:]]*:/         { s = $0; sub(/.*"url"[[:space:]]*:[[:space:]]*"/, "", s); sub(/",?[[:space:]]*$/, "", s); url = s }
+    /"description"[[:space:]]*:/ { desc = $0 }
+    /^[[:space:]]*\}/            { flush_obj() }
+    END {
+      print "[INFO] WebView 页面总数: " (total + 0)
+      print "[INFO] 前台可见页（attached && visible）:"
+      if (fg_count > 0) {
+        for (i = 1; i <= fg_count; i++) print fg[i]
+      } else {
+        print "  (无) 请确认手机已亮屏解锁并停留在目标 H5 页面"
+      }
+      for (i = 1; i <= bg_count; i++) print bg[i]
+    }
+  ' || true
 fi
