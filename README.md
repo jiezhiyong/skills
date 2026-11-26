@@ -20,7 +20,7 @@ npx skills add jiezhiyong/skills --skill android-webview-testing -g
 
 | Skill | Description |
 |---|---|
-| [`android-webview-testing`](skills/android-webview-testing/SKILL.md) | Automated testing & debugging workflow for Android real-device WebView / Hybrid H5 pages via `adb` CDP forwarding + `android-webview` (`chrome-devtools-mcp`) + native ADB controls. / 基于 Android 真机 `adb` CDP 端口转发 + `android-webview` MCP + 原生控件的双轨 Hybrid H5 自动化测试与抓包工作流。 |
+| [`android-webview-testing`](android-webview-testing/SKILL.md) | Automated testing & debugging workflow for Android real-device WebView / Hybrid H5 pages via `adb` CDP forwarding + `android-webview` (`chrome-devtools-mcp`) + native ADB controls. / 基于 Android 真机 `adb` CDP 端口转发 + `android-webview` MCP + 原生控件的双轨 Hybrid H5 自动化测试与抓包工作流。 |
 
 ## License
 
