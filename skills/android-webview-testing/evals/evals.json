@@ -1,0 +1,60 @@
+{
+  "skill": "android-webview-testing",
+  "description": "Trigger benchmark and boundary evaluation cases for android-webview-testing skill",
+  "cases": [
+    {
+      "id": "pos-real-device-h5",
+      "input": "用安卓真机测一下 App 里 H5 活动页的首页领券流程",
+      "expected_trigger": true,
+      "reason": "Explicit Android real-device testing of an in-app H5 page."
+    },
+    {
+      "id": "pos-webview-capture",
+      "input": "手机上 App 内嵌的订单详情 H5 接口报错了，帮我 WebView 抓包看看返回",
+      "expected_trigger": true,
+      "reason": "Network capture inside an Android App WebView."
+    },
+    {
+      "id": "pos-colloquial-phone",
+      "input": "手机已经插上了，用手机测一下这个活动页的弹窗能不能关掉",
+      "expected_trigger": true,
+      "reason": "Colloquial request to test H5 on a connected phone."
+    },
+    {
+      "id": "pos-console-on-device",
+      "input": "Android 真机打开 H5 白屏，帮我看下 Console 有没有报错",
+      "expected_trigger": true,
+      "reason": "Console debugging of H5 running on an Android device."
+    },
+    {
+      "id": "pos-hybrid-native-back",
+      "input": "Hybrid 测试：点 App 原生导航栏返回时 H5 挽留弹窗有没有出来",
+      "expected_trigger": true,
+      "reason": "Hybrid flow mixing native navigation bar and H5 dialog."
+    },
+    {
+      "id": "neg-desktop-chrome",
+      "input": "用 Chrome DevTools 帮我分析一下本地 localhost:3000 页面的 LCP",
+      "expected_trigger": false,
+      "reason": "Desktop browser performance debugging, no Android device involved."
+    },
+    {
+      "id": "neg-iphone",
+      "input": "用 iPhone 镜像帮我在手机上打开微信发条消息",
+      "expected_trigger": false,
+      "reason": "iOS device control, handled by iPhone mirroring skill instead."
+    },
+    {
+      "id": "neg-native-android-dev",
+      "input": "帮我写一个 Android 原生 RecyclerView 列表页的 Kotlin 代码",
+      "expected_trigger": false,
+      "reason": "Native Android development, not WebView testing."
+    },
+    {
+      "id": "neg-miniprogram",
+      "input": "在微信开发者工具里预览一下这个小程序并上传体验版",
+      "expected_trigger": false,
+      "reason": "WeChat mini program workflow, not Android WebView."
+    }
+  ]
+}
