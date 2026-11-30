@@ -1,0 +1,60 @@
+{
+  "skill": "ios-webview-testing",
+  "description": "Trigger benchmark and boundary evaluation cases for ios-webview-testing skill",
+  "cases": [
+    {
+      "id": "pos-iphone-h5",
+      "input": "用 iPhone 真机测一下 App 里 H5 活动页的领券流程",
+      "expected_trigger": true,
+      "reason": "Explicit iOS real-device testing of an in-app H5 page."
+    },
+    {
+      "id": "pos-wkwebview-capture",
+      "input": "iOS App 内嵌的订单详情 H5 接口报错了，帮我 WKWebView 抓包看看返回",
+      "expected_trigger": true,
+      "reason": "Network capture inside an iOS WKWebView."
+    },
+    {
+      "id": "pos-console-on-iphone",
+      "input": "苹果真机打开 H5 白屏，帮我看下 Console 有没有报错",
+      "expected_trigger": true,
+      "reason": "Console debugging of H5 running on an iPhone."
+    },
+    {
+      "id": "pos-hybrid-native-back",
+      "input": "iOS 真机上 H5 页面点完提交后要点原生导航栏的返回按钮，帮我自动化跑一遍",
+      "expected_trigger": true,
+      "reason": "Hybrid flow combining H5 DOM actions and native navigation bar on iOS."
+    },
+    {
+      "id": "pos-not-inspectable",
+      "input": "Safari 开发菜单里看不到我们 App 的 WebView 页面，iOS 上怎么调试",
+      "expected_trigger": true,
+      "reason": "iOS WebView inspectability troubleshooting."
+    },
+    {
+      "id": "neg-android",
+      "input": "用安卓真机测一下 App 里的 H5 活动页",
+      "expected_trigger": false,
+      "reason": "Android device, handled by android-webview-testing."
+    },
+    {
+      "id": "neg-desktop-safari",
+      "input": "帮我在 Mac 上的 Safari 打开这个网页看下布局",
+      "expected_trigger": false,
+      "reason": "Desktop browser task, not iOS in-app WebView."
+    },
+    {
+      "id": "neg-native-ios-dev",
+      "input": "帮我写一个 SwiftUI 的列表页并加上 XCTest 单元测试",
+      "expected_trigger": false,
+      "reason": "Native iOS development, not WebView testing."
+    },
+    {
+      "id": "neg-miniprogram",
+      "input": "在微信开发者工具里预览一下这个小程序并上传体验版",
+      "expected_trigger": false,
+      "reason": "WeChat mini program workflow, not iOS WebView."
+    }
+  ]
+}
