@@ -10,6 +10,11 @@ set -euo pipefail
 PKG_FILTER="${1:-}"
 LOCAL_PORT="${2:-9222}"
 
+if ! [[ "$LOCAL_PORT" =~ ^[0-9]+$ ]] || [ "$LOCAL_PORT" -lt 1 ] || [ "$LOCAL_PORT" -gt 65535 ]; then
+  echo "[ERROR] local_port 必须为 1-65535 之间的数字，当前值: ${LOCAL_PORT}" >&2
+  exit 1
+fi
+
 # 1. 检查 adb 是否安装
 if ! command -v adb >/dev/null 2>&1; then
   echo "[ERROR] 未检测到 adb，请先参考 references/setup-guide.md 安装 android-platform-tools。" >&2

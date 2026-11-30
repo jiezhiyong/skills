@@ -50,6 +50,10 @@ command -v adb && adb version
 
 ### 前置条件
 - 本地已安装 Node.js（建议 ≥ 20）。
+- 由用户在本地自行安装固定版本的 `chrome-devtools-mcp`（推荐全局安装后直接调用本地可执行文件，避免运行时从外部仓库动态拉取未锁定版本）：
+  ```bash
+  npm install -g chrome-devtools-mcp@<version>
+  ```
 
 ### 标准 MCP 配置
 
@@ -57,9 +61,8 @@ command -v adb && adb version
 {
   "mcpServers": {
     "android-webview": {
-      "command": "npx",
+      "command": "chrome-devtools-mcp",
       "args": [
-        "chrome-devtools-mcp",
         "--browserUrl",
         "http://127.0.0.1:9222"
       ]
@@ -73,7 +76,7 @@ command -v adb && adb version
 - **Antigravity**：手动编辑 `~/.gemini/config/mcp_config.json`（或在界面 设置 → MCP Servers 中添加并启用）。
 - **Claude Code**：由用户在终端执行：
   ```bash
-  claude mcp add android-webview -- npx chrome-devtools-mcp --browserUrl http://127.0.0.1:9222
+  claude mcp add android-webview -- chrome-devtools-mcp --browserUrl http://127.0.0.1:9222
   ```
 - **Cursor**：手动编辑 `~/.cursor/mcp.json`（或在 Settings → MCP 中添加）。
 
