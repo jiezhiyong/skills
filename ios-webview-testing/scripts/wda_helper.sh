@@ -418,10 +418,10 @@ PY
       exit 4
     fi
     Y=$((H / 2))
-    END_X=$((W * 7 / 10))
-    wda_call POST "/session/${SID}/actions" \
-      "{\"actions\":[{\"type\":\"pointer\",\"id\":\"finger1\",\"parameters\":{\"pointerType\":\"touch\"},\"actions\":[{\"type\":\"pointerMove\",\"duration\":0,\"x\":4,\"y\":${Y}},{\"type\":\"pointerDown\",\"button\":0},{\"type\":\"pointerMove\",\"duration\":280,\"x\":${END_X},\"y\":${Y}},{\"type\":\"pointerUp\",\"button\":0}]}]}"
-    echo "[OK] 已执行左边缘右滑返回 (4,${Y}) -> (${END_X},${Y})"
+    END_X=$((W * 4 / 5))
+    wda_call POST "/session/${SID}/wda/dragfromtoforduration" \
+      "{\"fromX\":0,\"fromY\":${Y},\"toX\":${END_X},\"toY\":${Y},\"duration\":0.1}"
+    echo "[OK] 已执行左边缘右滑返回 (0,${Y}) -> (${END_X},${Y})"
     ;;
 
   home)
