@@ -1,6 +1,6 @@
 {
   "skill": "android-webview-testing",
-  "description": "Trigger benchmark and boundary evaluation cases for android-webview-testing skill",
+  "description": "Trigger benchmark and boundary evaluation cases for android-webview-testing skill (Android & HarmonyOS)",
   "cases": [
     {
       "id": "pos-real-device-h5",
@@ -9,10 +9,22 @@
       "reason": "Explicit Android real-device testing of an in-app H5 page."
     },
     {
+      "id": "pos-harmony-real-device-h5",
+      "input": "用鸿蒙真机测一下 App 里 ArkWeb 内嵌的 H5 页面能不能正常下单跳转",
+      "expected_trigger": true,
+      "reason": "Explicit HarmonyOS NEXT real-device testing of an in-app ArkWeb H5 page."
+    },
+    {
+      "id": "pos-harmony-hdc-capture",
+      "input": "纯血鸿蒙手机通过 hdc 连上了，帮我抓包看看 App 里 H5 接口为什么报错",
+      "expected_trigger": true,
+      "reason": "HarmonyOS NEXT hdc CDP forwarding and H5 network capture."
+    },
+    {
       "id": "pos-webview-capture",
       "input": "手机上 App 内嵌的订单详情 H5 接口报错了，帮我 WebView 抓包看看返回",
       "expected_trigger": true,
-      "reason": "Network capture inside an Android App WebView."
+      "reason": "Network capture inside an Android/HarmonyOS App WebView."
     },
     {
       "id": "pos-colloquial-phone",
@@ -36,13 +48,19 @@
       "id": "neg-desktop-chrome",
       "input": "用 Chrome DevTools 帮我分析一下本地 localhost:3000 页面的 LCP",
       "expected_trigger": false,
-      "reason": "Desktop browser performance debugging, no Android device involved."
+      "reason": "Desktop browser performance debugging, no mobile device involved."
     },
     {
       "id": "neg-iphone",
       "input": "用 iPhone 镜像帮我在手机上打开微信发条消息",
       "expected_trigger": false,
-      "reason": "iOS device control, handled by iPhone mirroring skill instead."
+      "reason": "iOS device control, handled by iPhone mirroring / ios-webview-testing skill instead."
+    },
+    {
+      "id": "neg-ios-wkwebview",
+      "input": "用 iPhone 真机调试一下 App 里的 WKWebView H5 页面并抓包",
+      "expected_trigger": false,
+      "reason": "iOS WKWebView real-device testing, handled by ios-webview-testing skill instead."
     },
     {
       "id": "neg-native-android-dev",
@@ -51,10 +69,16 @@
       "reason": "Native Android development, not WebView testing."
     },
     {
+      "id": "neg-native-harmony-dev",
+      "input": "帮我写一个 HarmonyOS ArkTS 的 List 组件实现下拉刷新",
+      "expected_trigger": false,
+      "reason": "Native HarmonyOS ArkTS UI development, not WebView/ArkWeb testing."
+    },
+    {
       "id": "neg-miniprogram",
       "input": "在微信开发者工具里预览一下这个小程序并上传体验版",
       "expected_trigger": false,
-      "reason": "WeChat mini program workflow, not Android WebView."
+      "reason": "WeChat mini program workflow, not Android/HarmonyOS WebView."
     }
   ]
 }
